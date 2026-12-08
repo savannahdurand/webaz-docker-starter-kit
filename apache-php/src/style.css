@@ -1,0 +1,87 @@
+/* Suppression des marges et réinitialisation de la hauteur */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Empêche l'apparition de barres de défilement */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Application Vue en Flexbox vertical prenant 100% de la fenêtre */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* En-tête bandeau (optionnel, positionné en haut) */
+.game-header {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding: 8px 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* La carte prend tout l'espace disponible restant */
+#map {
+  flex: 1;
+  width: 100%;
+}
+
+/* Zone d'inventaire fixe au bas de l'écran */
+.inventaire-bar {
+  height: 120px; /* Hauteur de la barre d'inventaire */
+  background-color: #2c3e50;
+  color: white;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid #34495e;
+  z-index: 1000;
+}
+
+.inventaire-bar h2 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.items-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  overflow-x: auto;
+  height: 100%;
+}
+
+.empty-msg {
+  color: #bdc3c7;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.item-card {
+  background: #34495e;
+  border: 1px solid #1abc9c;
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.item-icon {
+  width: 24px;
+  height: 24px;
+}

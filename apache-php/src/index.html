@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>geoEscape</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+
+  <div id="app">
+    <!-- Entête minimaliste / Titre en superposition optionnelle -->
+    <header class="game-header">
+      <h1>Retake</h1>
+    </header>
+
+    <!-- Zone principale contenant la carte -->
+    <main id="map"></main>
+
+    <!-- Barre d'inventaire fixe en bas -->
+    <footer class="inventaire-bar">
+      <h2>Inventaire</h2>
+      <div class="items-container">
+        <div v-if="inventaire.length === 0" class="empty-msg">Aucun objet pour le moment</div>
+        <div v-for="item in inventaire" :key="item.id" class="item-card">
+          <img :src="item.icone" :alt="item.nom" class="item-icon">
+          <span>{{ item.nom }}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- CDN Vue 3 & Leaflet -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Ton script Vue -->
+  <script src="app.js"></script>
+</body>
+</html>
