@@ -10,16 +10,92 @@
 
 <body>
   <div id="app">
-    <!-- En-tête avec titre et case à cocher Mode Triche -->
+    <!-- ÉCRAN DE MENU D'ACCUEIL -->
+    <div v-if="!partieCommencee" class="menu-overlay">
+      <div class="menu-card">
+        <h1>{{ titre }}</h1>
+        <p class="menu-subtitle">
+          Recrutez les 5 agents Alpha à travers le monde, puis neutralisez l'équipe Omega à Paris pour désamorcer le Spike.
+        </p>
+
+        <form @submit.prevent="demarrerPartie" class="menu-form">
+          <input 
+            type="text" 
+            v-model.trim="pseudoJoueur" 
+            placeholder="Entrez votre pseudo d'agent..." 
+            required 
+            maxlength="30"
+          >
+          <button type="submit" class="btn-start">Commencer la mission</button>
+        </form>
+
+        <div class="menu-hof">
+          <h3>🏆 Hall of Fame (Top 10)</h3>
+          <ol v-if="scores.length > 0">
+            <li v-for="s in scores" :key="s.id">
+              <span>{{ s.pseudo }}</span>
+              <strong>{{ s.score }} pts</strong>
+            </li>
+          </ol>
+          <p v-else class="empty-msg">Aucun score enregistré pour le moment</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN DE FIN DE PARTIE (VICTOIRE) -->
+    <div v-if="partieTerminee" class="menu-overlay">
+      <div class="menu-card">
+        <h1>🎯 Spike Désamorcé !</h1>
+        <p class="menu-subtitle">
+          Bien joué <strong>{{ pseudoJoueur }}</strong> ! Mission accomplie en <strong>{{ tempsFinal }}s</strong>.
+        </p>
+        <div class="final-score-box">
+          Score enregistré : <span>{{ scoreFinal }} pts</span>
+        </div>
+
+        <div class="menu-hof">
+          <h3>🏆 Classement mis à jour</h3>
+          <ol>
+            <li v-for="s in scores" :key="s.id" :class="{ 'highlight-player': s.pseudo === pseudoJoueur }">
+              <span>{{ s.pseudo }}</span>
+              <strong>{{ s.score }} pts</strong>
+            </li>
+          </ol>
+        </div>
+
+        <button @click="rejouer" class="btn-start">Rejouer une partie</button>
+      </div>
+    </div>
+    <!-- BRIEFING INITIAL DE BRIMSTONE (AU LANCEMENT DE LA PARTIE) -->
+    <div v-if="briefingBrimstoneVisible" class="menu-overlay">
+      <div class="menu-card briefing-card">
+        <img 
+          src="assets/brimstone.png" 
+          alt="Commandant Brimstone" 
+          class="brimstone-portrait"
+          @error="$event.target.style.display='none'"
+        >
+        <div class="briefing-content">
+          <div class="brimstone-badge">COMMANDANT BRIMSTONE — PROTOCOLE VALORANT</div>
+          <h2>Briefing d'urgence, Agent {{ pseudoJoueur }}</h2>
+          <p class="menu-subtitle">
+            « La Team Omega a infiltré Paris et posé un Spike (bombe). Nos communications sont brouillées : 
+            <strong>rejoins-moi immédiatement au QG à Washington (États-Unis)</strong> pour réunir la Team Alpha à travers le monde et désamorcer le Spike. Ta première étape sera de décrypter le code d'accès qui libérera <strong>Omen</strong> en Arctique à Longyearbyen, puis recrute les 4 autres agents Alpha ! »
+          </p>
+          <button @click="fermerBriefing" class="btn-start">Reçu, direction Washington !</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERFACE DE JEU -->
     <header class="game-header">
-      <h1>{{ titre }}</h1>
+      <h1>{{ titre }} — Agent : <span class="player-tag">{{ pseudoJoueur || 'Inconnu' }}</span></h1>
       <label class="cheat-toggle">
         <input type="checkbox" v-model="tricheActive" @change="basculerTriche">
         Mode Triche (HeatMap)
       </label>
     </header>
 
-    <!-- Zone principale contenant la carte et le Hall of Fame en superposition -->
     <main class="map-wrapper">
       <div id="map"></div>
 
@@ -31,11 +107,10 @@
             <strong>{{ s.score }} pts</strong>
           </li>
         </ol>
-        <p v-else class="empty-msg">Aucun score enregistré</p>
+        <p v-else class="empty-msg">Aucun score</p>
       </aside>
     </main>
 
-    <!-- Barre d'inventaire fixe en bas avec sélection d'agent -->
     <footer class="inventaire-bar">
       <h2>
         Équipe Alpha (Inventaire)
@@ -45,7 +120,7 @@
       </h2>
       <div class="items-container">
         <div v-if="inventaire.length === 0" class="empty-msg">
-          Explorez le monde pour recruter les agents Alpha...
+          Explorez la carte pour recruter les agents Alpha...
         </div>
         <div 
           v-for="item in inventaire" 
@@ -54,14 +129,17 @@
           :class="{ active: objetSelectionne && objetSelectionne.id === item.id }"
           @click="selectionnerObjet(item)"
         >
-          <img v-if="item.icone && item.icone.url" :src="item.icone.url" :alt="item.nom" class="item-icon" @error="$event.target.style.display='none'">
           <span>{{ item.nom }}</span>
         </div>
       </div>
     </footer>
+    <!-- Bandeau d'énigme / objectif en cours sous l'inventaire -->
+    <div v-if="partieCommencee && enigmeActuelle" class="enigme-bar">
+      <strong>🎯 Objectif / Énigme en cours :</strong>
+      <span>{{ enigmeActuelle }}</span>
+    </div>
   </div>
 
-  <!-- CDN Vue 3 & Leaflet -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
