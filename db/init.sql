@@ -34,7 +34,7 @@ CREATE TABLE scores (
 -- 5. Données du scénario Valorant
 
 -- ==========================================
--- PHASE 1 : Monde (min_zoom_visible = 2)
+-- PHASE 1 : Monde (min_zoom_visible = 10)
 -- ==========================================
 
 -- Briefing Brimstone (Code) - Washington
@@ -43,17 +43,17 @@ INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, code) 
 
 -- Agents Alpha directement récupérables
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart) VALUES
-(2, 'Agent Jett', 'recuperable', ST_SetSRID(ST_MakePoint(126.9780, 37.5665), 4326), '{"url": "assets/jett.png", "taille": [36, 36], "position": [18, 36]}', 2, true),   -- Corée du Sud (Séoul)
-(3, 'Agent Reyna', 'recuperable', ST_SetSRID(ST_MakePoint(-99.1332, 19.4326), 4326), '{"url": "assets/reyna.png", "taille": [36, 36], "position": [18, 36]}', 2, true),  -- Mexique (Mexico)
-(4, 'Agent Sova', 'recuperable', ST_SetSRID(ST_MakePoint(37.6173, 55.7558), 4326), '{"url": "assets/sova.png", "taille": [36, 36], "position": [18, 36]}', 2, true),   -- Russie (Moscou)
-(5, 'Agent Sage', 'recuperable', ST_SetSRID(ST_MakePoint(116.4074, 39.9042), 4326), '{"url": "assets/sage.png", "taille": [36, 36], "position": [18, 36]}', 2, true);  -- Chine (Pékin)
+(2, 'Agent Jett', 'recuperable', ST_SetSRID(ST_MakePoint(126.9780, 37.5665), 4326), '{"url": "assets/jett.png", "taille": [36, 36], "position": [18, 36]}', 10, true),   -- Corée du Sud (Séoul)
+(3, 'Agent Reyna', 'recuperable', ST_SetSRID(ST_MakePoint(-99.1332, 19.4326), 4326), '{"url": "assets/reyna.png", "taille": [36, 36], "position": [18, 36]}', 10, true),  -- Mexique (Mexico)
+(4, 'Agent Sova', 'recuperable', ST_SetSRID(ST_MakePoint(37.6173, 55.7558), 4326), '{"url": "assets/sova.png", "taille": [36, 36], "position": [18, 36]}', 10, true),   -- Russie (Moscou)
+(5, 'Agent Sage', 'recuperable', ST_SetSRID(ST_MakePoint(116.4074, 39.9042), 4326), '{"url": "assets/sage.png", "taille": [36, 36], "position": [18, 36]}', 10, true);  -- Chine (Pékin)
 
 -- Station Polaire / Libération d'Omen (Bloqué par Code) - Arctique (Svalbard)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, code, indice, id_objet_libere) VALUES
-(6, 'Station Polaire (Omen)', 'bloque_code', ST_SetSRID(ST_MakePoint(15.6469, 78.2232), 4326), '{"url": "assets/ice_station.png", "taille": [40, 40], "position": [20, 40]}', 2, true, 4512, 'Saisissez le code de décryptage du briefing Brimstone (4512) pour libérer Omen.', 7);
+(6, 'Station Polaire (Omen)', 'bloque_code', ST_SetSRID(ST_MakePoint(15.6469, 78.2232), 4326), '{"url": "assets/ice_station.png", "taille": [40, 40], "position": [20, 40]}', 10, true, 4512, 'Saisissez le code de décryptage du briefing de Brimstone (4512) pour libérer Omen.', 7);
 
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart) VALUES
-(7, 'Agent Omen', 'recuperable', ST_SetSRID(ST_MakePoint(15.6500, 78.2250), 4326), '{"url": "assets/omen.png", "taille": [36, 36], "position": [18, 36]}', 2, false);
+(7, 'Agent Omen', 'recuperable', ST_SetSRID(ST_MakePoint(15.6500, 78.2250), 4326), '{"url": "assets/omen.png", "taille": [36, 36], "position": [18, 36]}', 10, false);
 
 -- ==========================================
 -- PHASE 2 : Paris (min_zoom_visible = 12)
