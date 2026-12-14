@@ -1,14 +1,12 @@
-/* Suppression des marges et réinitialisation de la hauteur */
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
   width: 100%;
-  overflow: hidden; /* Empêche l'apparition de barres de défilement */
+  overflow: hidden;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Application Vue en Flexbox vertical prenant 100% de la fenêtre */
 #app {
   display: flex;
   flex-direction: column;
@@ -16,49 +14,108 @@ html, body {
   width: 100vw;
 }
 
-/* En-tête bandeau (optionnel, positionné en haut) */
+/* En-tête */
 .game-header {
-  background-color: #1a1a1a;
+  background-color: #0f1923;
   color: #ffffff;
-  padding: 8px 15px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #ff4655;
   z-index: 1000;
 }
 
 .game-header h1 {
   margin: 0;
   font-size: 1.2rem;
+  letter-spacing: 1px;
 }
 
-/* La carte prend tout l'espace disponible restant */
-#map {
+.cheat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Conteneur carte + Hall of Fame */
+.map-wrapper {
+  position: relative;
   flex: 1;
   width: 100%;
 }
 
-/* Zone d'inventaire fixe au bas de l'écran */
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Hall of Fame en haut à droite */
+.hall-of-fame {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(15, 25, 35, 0.9);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ff4655;
+  min-width: 190px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.hall-of-fame h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  color: #ff4655;
+  text-transform: uppercase;
+}
+
+.hall-of-fame ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+
+.hall-of-fame li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+/* Barre d'inventaire en bas */
 .inventaire-bar {
-  height: 120px; /* Hauteur de la barre d'inventaire */
-  background-color: #2c3e50;
+  height: 120px;
+  background-color: #0f1923;
   color: white;
   padding: 10px 20px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  border-top: 3px solid #34495e;
+  border-top: 2px solid #ff4655;
   z-index: 1000;
 }
 
 .inventaire-bar h2 {
   margin: 0 0 8px 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
+.selected-badge {
+  color: #1abc9c;
+  font-weight: normal;
+  text-transform: none;
+}
+
 .items-container {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   align-items: center;
   overflow-x: auto;
   height: 100%;
@@ -67,21 +124,34 @@ html, body {
 .empty-msg {
   color: #bdc3c7;
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .item-card {
-  background: #34495e;
-  border: 1px solid #1abc9c;
+  background: #1f2d3d;
+  border: 2px solid #34495e;
   border-radius: 6px;
-  padding: 6px 12px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.item-card:hover {
+  border-color: #1abc9c;
+}
+
+.item-card.active {
+  border-color: #ff4655;
+  background-color: #2c161d;
+  box-shadow: 0 0 8px rgba(255, 70, 85, 0.5);
 }
 
 .item-icon {
   width: 24px;
   height: 24px;
+  object-fit: contain;
 }
