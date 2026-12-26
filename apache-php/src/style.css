@@ -369,3 +369,8 @@ html, body {
   font-size: 0.85rem;
   display: block;
 }
+
+.agent-map-icon {
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+}

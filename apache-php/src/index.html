@@ -129,6 +129,7 @@
           :class="{ active: objetSelectionne && objetSelectionne.id === item.id }"
           @click="selectionnerObjet(item)"
         >
+          <img v-if="item.icone && item.icone.url" :src="item.icone.url" :alt="item.nom" class="item-icon"> 
           <span>{{ item.nom }}</span>
         </div>
       </div>

@@ -1,9 +1,9 @@
 <featureType>
-  <id>FeatureTypeInfoImpl--499b46b0:1a25f057009:-7fef</id>
+  <id>FeatureTypeInfoImpl--56c61051:1a2b4465ede:-7ff2</id>
   <name>objets</name>
   <nativeName>objets</nativeName>
   <namespace>
-    <id>NamespaceInfoImpl--499b46b0:1a25f057009:-7ff4</id>
+    <id>NamespaceInfoImpl--56c61051:1a2b4465ede:-7ff4</id>
   </namespace>
   <title>objets</title>
   <keywords>
@@ -24,14 +24,14 @@
     <minx>-99.1332015991211</minx>
     <maxx>126.9780044555664</maxx>
     <miny>19.432598114013672</miny>
-    <maxy>55.755802154541016</maxy>
+    <maxy>78.22500610351562</maxy>
     <crs>EPSG:4326</crs>
   </nativeBoundingBox>
   <latLonBoundingBox>
     <minx>-99.1332015991211</minx>
     <maxx>126.9780044555664</maxx>
     <miny>19.432598114013672</miny>
-    <maxy>55.755802154541016</maxy>
+    <maxy>78.22500610351562</maxy>
     <crs>EPSG:4326</crs>
   </latLonBoundingBox>
   <projectionPolicy>FORCE_DECLARED</projectionPolicy>
@@ -46,7 +46,7 @@
     <entry key="cachingEnabled">false</entry>
   </metadata>
   <store class="dataStore">
-    <id>DataStoreInfoImpl--499b46b0:1a25f057009:-7ff3</id>
+    <id>DataStoreInfoImpl--56c61051:1a2b4465ede:-7ff3</id>
   </store>
   <serviceConfiguration>false</serviceConfiguration>
   <simpleConversionEnabled>false</simpleConversionEnabled>

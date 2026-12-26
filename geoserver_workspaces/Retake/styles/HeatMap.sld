@@ -1,15 +1,14 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<StyledLayerDescriptor version="1.0.0" 
-    xsi:schemaLocation="http://www.opengis.net/sld StyledLayerDescriptor.xsd" 
-    xmlns="http://www.opengis.net/sld" 
-    xmlns:ogc="http://www.opengis.net/ogc" 
-    xmlns:xlink="http://www.w3.org/1999/xlink" 
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<?xml version="1.0" encoding="UTF-8"?>
+<StyledLayerDescriptor version="1.0.0"
+  xsi:schemaLocation="http://www.opengis.net/sld StyledLayerDescriptor.xsd"
+  xmlns="http://www.opengis.net/sld"
+  xmlns:ogc="http://www.opengis.net/ogc"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <NamedLayer>
-    <Name>Heatmap</Name>
+    <Name>HeatMap</Name>
     <UserStyle>
-      <Title>Heatmap</Title>
-      <Abstract>A heatmap surface showing population density</Abstract>
+      <Title>HeatMap Tactique ReTake</Title>
       <FeatureTypeStyle>
         <Transformation>
           <ogc:Function name="vec:Heatmap">
@@ -17,14 +16,10 @@
               <ogc:Literal>data</ogc:Literal>
             </ogc:Function>
             <ogc:Function name="parameter">
-              <ogc:Literal>weightAttr</ogc:Literal>
-              <ogc:Literal>pop2000</ogc:Literal>
-            </ogc:Function>
-            <ogc:Function name="parameter">
               <ogc:Literal>radiusPixels</ogc:Literal>
               <ogc:Function name="env">
                 <ogc:Literal>radius</ogc:Literal>
-                <ogc:Literal>100</ogc:Literal>
+                <ogc:Literal>45</ogc:Literal>
               </ogc:Function>
             </ogc:Function>
             <ogc:Function name="parameter">
@@ -51,24 +46,19 @@
             </ogc:Function>
           </ogc:Function>
         </Transformation>
-       <Rule>
-         <RasterSymbolizer>
-         <!-- specify geometry attribute to pass validation -->
-           <Geometry>
-             <ogc:PropertyName>the_geom</ogc:PropertyName></Geometry>
-           <Opacity>0.6</Opacity>
-           <ColorMap type="ramp" >
-             <ColorMapEntry color="#FFFFFF" quantity="0" label="nodata" 
-               opacity="0"/>
-             <ColorMapEntry color="#FFFFFF" quantity="0.02" label="nodata" 
-               opacity="0"/>
-             <ColorMapEntry color="#4444FF" quantity=".1" label="nodata"/>
-             <ColorMapEntry color="#FF0000" quantity=".5" label="values" />
-             <ColorMapEntry color="#FFFF00" quantity="1.0" label="values" />
-           </ColorMap>
-         </RasterSymbolizer>
+        <Rule>
+          <RasterSymbolizer>
+            <Opacity>0.8</Opacity>
+            <ColorMap type="ramp">
+              <ColorMapEntry color="#FFFFFF" quantity="0" opacity="0"/>
+              <ColorMapEntry color="#1abc9c" quantity="0.2" opacity="0.55"/>
+              <ColorMapEntry color="#f1c40f" quantity="0.5" opacity="0.75"/>
+              <ColorMapEntry color="#e67e22" quantity="0.75" opacity="0.85"/>
+              <ColorMapEntry color="#ff4655" quantity="1.0" opacity="1"/>
+            </ColorMap>
+          </RasterSymbolizer>
         </Rule>
       </FeatureTypeStyle>
     </UserStyle>
   </NamedLayer>
- </StyledLayerDescriptor>
+</StyledLayerDescriptor>

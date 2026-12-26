@@ -1,10 +1,10 @@
 <dataStore>
-  <id>DataStoreInfoImpl--499b46b0:1a25f057009:-7ff3</id>
+  <id>DataStoreInfoImpl--56c61051:1a2b4465ede:-7ff3</id>
   <name>postgis_objets</name>
   <type>PostGIS</type>
   <enabled>true</enabled>
   <workspace>
-    <id>WorkspaceInfoImpl--499b46b0:1a25f057009:-7ff5</id>
+    <id>WorkspaceInfoImpl--56c61051:1a2b4465ede:-7ff5</id>
   </workspace>
   <connectionParameters class="linked-hash-map">
     <entry key="dbtype">postgis</entry>
@@ -13,7 +13,7 @@
     <entry key="database">mydb</entry>
     <entry key="schema">public</entry>
     <entry key="user">postgres</entry>
-    <entry key="passwd">crypt2:1Np+VyHtgKUJNxAioq4vtdG0zq8keP7idGXjfqH9am4=</entry>
+    <entry key="passwd">crypt2:PZYJvkFQeC4S9Zy3hF20lf0W475RdEEFOMmJElS7zOg=</entry>
     <entry key="namespace">http://Retake</entry>
     <entry key="Expose primary keys">false</entry>
     <entry key="max connections">10</entry>
@@ -38,6 +38,6 @@
     <entry key="reWriteBatchedInserts">false</entry>
   </connectionParameters>
   <__default>false</__default>
-  <dateCreated>2026-12-10 12:21:51.4 UTC</dateCreated>
+  <dateCreated>2026-12-26 21:48:22.451 UTC</dateCreated>
   <disableOnConnFailure>false</disableOnConnFailure>
 </dataStore>

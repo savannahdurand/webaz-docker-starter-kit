@@ -80,18 +80,44 @@ createApp({
       }
     },
 
-    ajouterMarqueur(obj) {
+    creerIconeAgent(obj, zoom) {
+      const configIcone = typeof obj.icone === 'string' ? JSON.parse(obj.icone) : obj.icone;
+
+      // Taille dynamique selon le zoom : 36px au zoom 6, +6px par niveau de zoom (bornée entre 24px et 80px)
+      const tailleBase = (configIcone && Array.isArray(configIcone.taille)) ? configIcone.taille[0] : 36;
+      const taille = Math.max(24, Math.min(80, Math.round(tailleBase + (zoom - 6) * 6)));
+
+      // L'ancre doit toujours valoir la moitié de la taille pour rester verrouillée sur le point GPS
+      const ancre = [Math.round(taille / 2), Math.round(taille / 2)];
+
+      if (configIcone && configIcone.url) {
+        return L.icon({
+          iconUrl: configIcone.url,
+          className: 'agent-map-icon',
+          iconSize: [taille, taille],
+          iconAnchor: ancre,
+          tooltipAnchor: [0, -ancre[1]]
+        });
+      }
+
+      // Pastille de secours uniquement si aucune image n'est définie en BDD
       const couleur = obj.type === 'bloque_objet' ? '#ff4655' : (obj.type === 'bloque_code' ? '#f39c12' : '#0f1923');
       const label = obj.nom.replace('Agent ', '').replace('Omega ', '').substring(0, 3).toUpperCase();
 
-      const badgeIcon = L.divIcon({
+      return L.divIcon({
         className: 'custom-marker',
-        html: `<div style="background:${couleur};color:#fff;border:2px solid #ffffff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,0.5);">${label}</div>`,
-        iconSize: [36, 36],
-        iconAnchor: [18, 18]
+        html: `<div style="background:${couleur};color:#fff;border:2px solid #ffffff;border-radius:50%;width:${taille}px;height:${taille}px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:${Math.max(10, Math.round(taille * 0.3))}px;box-shadow:0 2px 6px rgba(0,0,0,0.5);">${label}</div>`,
+        iconSize: [taille, taille],
+        iconAnchor: ancre
+      });
+    },
+
+    ajouterMarqueur(obj) {
+      const zoomActuel = this.map ? this.map.getZoom() : 6;
+      const marker = L.marker([obj.point.lat, obj.point.lng], {
+        icon: this.creerIconeAgent(obj, zoomActuel)
       });
 
-      const marker = L.marker([obj.point.lat, obj.point.lng], { icon: badgeIcon });
       marker.bindTooltip(obj.nom);
       marker.on('click', () => this.traiterClicObjet(obj, marker));
 
@@ -103,6 +129,7 @@ createApp({
       const zoom = this.map.getZoom();
       this.marqueurs.forEach(({ obj, marker }) => {
         if (zoom >= obj.min_zoom_visible) {
+          marker.setIcon(this.creerIconeAgent(obj, zoom));
           if (!this.map.hasLayer(marker)) marker.addTo(this.map);
         } else {
           if (this.map.hasLayer(marker)) this.map.removeLayer(marker);
