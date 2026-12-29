@@ -17,6 +17,7 @@ createApp({
       inventaire: [],
       objetSelectionne: null,
       scores: [],
+      codeWashingtonDebloque: false,
       tricheActive: false,
       coucheHeatMap: null
     };
@@ -43,6 +44,7 @@ createApp({
       this.inventaire = [];
       this.objetSelectionne = null;
       this.enigmeActuelle = "Rejoignez le QG de Brimstone à Washington (États-Unis, zoom 6) pour décrypter le code d'accès d'Omen.";
+      this.codeWashingtonDebloque = false;
 
       this.$nextTick(() => {
         setTimeout(() => {
@@ -123,6 +125,7 @@ createApp({
 
       this.marqueurs.push({ obj, marker });
       this.mettreAJourVisibiliteZoom();
+      this.mettreAJourHeatMap();
     },
 
     mettreAJourVisibiliteZoom() {
@@ -138,8 +141,15 @@ createApp({
     },
 
     retirerMarqueur(id, marker) {
-      this.map.removeLayer(marker);
+      if (marker) {
+        marker.closeTooltip();
+        marker.unbindTooltip();
+        if (this.map && this.map.hasLayer(marker)) {
+          this.map.removeLayer(marker);
+        }
+      }
       this.marqueurs = this.marqueurs.filter(m => m.obj.id !== id);
+      this.mettreAJourHeatMap();
     },
 
     async libererObjet(idObjetLibere) {
@@ -171,7 +181,8 @@ createApp({
 
         if (reponse !== null) {
           if (parseInt(reponse, 10) === obj.code) {
-            this.enigmeActuelle = `Code ${obj.code} décrypté ! Rendez-vous à la Station Polaire en Arctique pour libérer Omen.`;
+            this.codeWashingtonDebloque = true;
+            this.mettreAJourHeatMap();
             alert(`Exact ! Le code de décryptage est bien ${obj.code}.\nRendez-vous maintenant à la Station Polaire en Arctique pour libérer Omen !`);
           } else {
             alert(`Résultat incorrect ! Réessayez l'équation :\n${obj.indice}`);
@@ -180,11 +191,7 @@ createApp({
       } else if (obj.type === 'bloque_code') {
         const saisie = prompt(`${obj.nom}\nIndice : ${obj.indice}`);
         if (saisie !== null && parseInt(saisie, 10) === obj.code) {
-          if (obj.id === 6) {
-            this.enigmeActuelle = "La Station Polaire est ouverte ! Cliquez sur l'Agent Omen en Arctique pour le recruter.";
-          } else if (obj.id === 13) {
-            this.enigmeActuelle = "Le Spike est neutralisé ! Récupérez le Spike Désamorcé pour terminer la mission.";
-          }
+          this.codeWashingtonDebloque = true;
           alert("Code validé ! Nouvel objectif débloqué sur la carte.");
           this.retirerMarqueur(obj.id, marker);
           await this.libererObjet(obj.id_objet_libere);
@@ -205,8 +212,34 @@ createApp({
       }
     },
 
-    selectionnerObjet(item) {
-      this.objetSelectionne = item;
+    construireFiltreHeatMap() {
+      let cibles = [];
+
+      if (!this.codeWashingtonDebloque) {
+        // Étape 1 : Début de partie -> Uniquement Washington (QG Brimstone, id = 1)
+        cibles = this.marqueurs.filter(m => m.obj.id === 1);
+      } else if (this.inventaire.length < 5) {
+        // Étape 2 : Code validé -> L'Arctique (Station Polaire / Omen), puis les agents Alpha un par un
+        cibles = this.marqueurs.filter(m => m.obj.id !== 1 && m.obj.min_zoom_visible < 12);
+      } else {
+        // Étape 3 : Les 5 agents Alpha sont recrutés -> Paris (Team Omega et Spike)
+        cibles = this.marqueurs.filter(m => m.obj.min_zoom_visible >= 12);
+      }
+
+      if (cibles.length === 0) {
+        return "nom = '__aucun__'";
+      }
+
+      const noms = cibles.map(m => `'${m.obj.nom.replace(/'/g, "''")}'`);
+      return `nom IN (${noms.join(',')})`;
+    },
+
+    mettreAJourHeatMap() {
+      if (this.tricheActive && this.coucheHeatMap) {
+        this.coucheHeatMap.setParams({
+          cql_filter: this.construireFiltreHeatMap()
+        });
+      }
     },
 
     basculerTriche() {
@@ -216,10 +249,13 @@ createApp({
           styles: 'HeatMap',
           format: 'image/png',
           transparent: true,
-          tileSize: 512
+          tileSize: 512,
+          zIndex: 400,
+          cql_filter: this.construireFiltreHeatMap()
         }).addTo(this.map);
       } else if (this.coucheHeatMap) {
         this.map.removeLayer(this.coucheHeatMap);
+        this.coucheHeatMap = null;
       }
     },
 
