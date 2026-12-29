@@ -49,7 +49,7 @@ INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice
 
 -- 4. Agent Sage (Pékin, Chine) -> Acrostiche à la ligne pour Reyna (id = 3)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_libere) VALUES
-(5, 'Agent Sage', 'recuperable', ST_SetSRID(ST_MakePoint(116.4074, 39.9042), 4326), '{"url": "assets/sage.png", "taille": [36, 36], "position": [18, 36]}', 6, false, E'« Votre devoir n''est pas terminé. » La prochaine recrue est une duelliste redoutable qui se nourrit de l''âme de ses ennemis vaincus. Sa ville natale est cachée dans son dossier :\nMon cœur bat pour la vengeance.\nEnnemis ou proies, ils tomberont tous.\nXénophobes et tyrans redoutent mon regard.\nIls connaîtront la peur de l''impératrice.\nCette terre aztèque est mon royaume.\nOmbres et âmes m''appartiennent.', 3);
+(5, 'Agent Sage', 'recuperable', ST_SetSRID(ST_MakePoint(116.4074, 39.9042), 4326), '{"url": "assets/sage.png", "taille": [36, 36], "position": [18, 36]}', 7, false, E'« Votre devoir n''est pas terminé. » La prochaine recrue est une duelliste redoutable qui se nourrit de l''âme de ses ennemis vaincus. Sa ville natale est cachée dans son dossier :\nMon cœur bat pour la vengeance.\nEnnemis ou proies, ils tomberont tous.\nXénophobes et tyrans redoutent mon regard.\nIls connaîtront la peur de l''impératrice.\nCette terre aztèque est mon royaume.\nOmbres et âmes m''appartiennent.', 3);
 -- 5. Agent Jett (Séoul, Corée du Sud) -> Énigme pour Sage (id = 5)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_libere) VALUES
 (2, 'Agent Jett', 'recuperable', ST_SetSRID(ST_MakePoint(126.9780, 37.5665), 4326), '{"url": "assets/jett.png", "taille": [36, 36], "position": [18, 36]}', 7, false, '« Garde les yeux ouverts, je suis trop rapide pour eux ! » Notre prochaine alliée est le pilier de l''équipe : capable de ramener les morts à la vie et de dresser des murs de glace impénétrables. Pour la retrouver, voyagez vers l''Empire du Milieu, là où serpente la Grande Muraille et où s''élève la Cité Interdite.', 5);
@@ -63,39 +63,39 @@ INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, code, 
 (6, 'Station Polaire (Omen)', 'bloque_code', ST_SetSRID(ST_MakePoint(15.6469, 78.2232), 4326), '{"url": "assets/ice_station.png", "taille": [40, 40], "position": [20, 40]}', 7, true, 4512, '« J''étais un homme, autrefois... avant d''être déchiré entre les dimensions. » Les ombres d''Omen se matérialisent dans la glace. Entrez le code de décryptage obtenu auprès de Brimstone à Washington pour le libérer !', 7);
 
 -- ==========================================
--- PHASE 2 : Paris (min_zoom_visible = 12)
+-- PHASE 2 : Paris (min_zoom_visible = 21)
 -- ==========================================
 
 -- 1. Viper à la Tour Eiffel / Champ de Mars (Vaincue par Sage)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_requis) VALUES
-(8, 'Omega Viper', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.2945, 48.8584), 4326), '{"url": "assets/viper.png", "taille": [38, 38], "position": [19, 38]}', 12, true, 'Utilisez l''Agent Sage pour ériger un mur et contrer les toxines de Viper.', 5);
+(8, 'Omega Viper', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.2945, 48.8584), 4326), '{"url": "assets/viper.png", "taille": [38, 38], "position": [19, 38]}', 21, true, 'Utilisez l''Agent Sage pour ériger un mur et contrer les toxines de Viper.', 5);
 
 -- 2. Chamber au Musée du Louvre (Vaincu par Omen)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_requis) VALUES
-(9, 'Omega Chamber', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326), '{"url": "assets/chamber.png", "taille": [38, 38], "position": [19, 38]}', 12, true, 'Utilisez l''Agent Omen pour vous téléporter derrière le sniper de Chamber.', 7);
+(9, 'Omega Chamber', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326), '{"url": "assets/chamber.png", "taille": [38, 38], "position": [19, 38]}', 21, true, 'Utilisez l''Agent Omen pour vous téléporter derrière le sniper de Chamber.', 7);
 
 -- 3. Yoru à l'Arc de Triomphe (Vaincu par Jett)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_requis) VALUES
-(10, 'Omega Yoru', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.2950, 48.8738), 4326), '{"url": "assets/yoru.png", "taille": [38, 38], "position": [19, 38]}', 12, true, 'Utilisez la vitesse de l''Agent Jett pour rattraper les failles de Yoru.', 2);
+(10, 'Omega Yoru', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.2950, 48.8738), 4326), '{"url": "assets/yoru.png", "taille": [38, 38], "position": [19, 38]}', 21, true, 'Utilisez la vitesse de l''Agent Jett pour rattraper les failles de Yoru.', 2);
 
 -- 4. Breach à Montmartre / Sacré-Cœur (Vaincu par Sova)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_requis) VALUES
-(11, 'Omega Breach', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.3431, 48.8867), 4326), '{"url": "assets/breach.png", "taille": [38, 38], "position": [19, 38]}', 12, true, 'Utilisez la flèche de reconnaissance de Sova pour localiser Breach à travers les séismes.', 4);
+(11, 'Omega Breach', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.3431, 48.8867), 4326), '{"url": "assets/breach.png", "taille": [38, 38], "position": [19, 38]}', 21, true, 'Utilisez la flèche de reconnaissance de Sova pour localiser Breach à travers les séismes.', 4);
 
 -- 5. Spike Désamorcé (Victoire finale, inséré avant le Spike Piégé qui le libère)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart) VALUES
-(14, 'Spike Désamorcé', 'recuperable', ST_SetSRID(ST_MakePoint(2.3505, 48.8535), 4326), '{"url": "assets/victory.png", "taille": [45, 45], "position": [22, 45]}', 12, false);
+(14, 'Spike Désamorcé', 'recuperable', ST_SetSRID(ST_MakePoint(2.3505, 48.8535), 4326), '{"url": "assets/victory.png", "taille": [45, 45], "position": [22, 45]}', 21, false);
 
 -- 6. Spike Piégé à Notre-Dame (Libéré après la défaite de Phoenix)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, code, indice, id_objet_libere) VALUES
-(13, 'Spike Piégé', 'bloque_code', ST_SetSRID(ST_MakePoint(2.3499, 48.8530), 4326), '{"url": "assets/spike.png", "taille": [42, 42], "position": [21, 42]}', 12, false, 7391, 'Entrez la séquence de désamorçage d''urgence (7391) pour sécuriser Paris.', 14);
+(13, 'Spike Piégé', 'bloque_code', ST_SetSRID(ST_MakePoint(2.3499, 48.8530), 4326), '{"url": "assets/spike.png", "taille": [42, 42], "position": [21, 42]}', 21, false, 7391, 'Entrez la séquence de désamorçage d''urgence (7391) pour sécuriser Paris.', 14);
 
 -- 7. Phoenix au Jardin du Luxembourg (Vaincu par Reyna -> Libère le Spike)
 INSERT INTO objets (id, nom, type, geom, icone, min_zoom_visible, depart, indice, id_objet_requis, id_objet_libere) VALUES
-(12, 'Omega Phoenix', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.3371, 48.8462), 4326), '{"url": "assets/phoenix_omega.png", "taille": [40, 40], "position": [20, 40]}', 12, true, 'Utilisez l''Agent Reyna pour devancer le feu de Phoenix et récupérer l''accès au Spike.', 3, 13);
+(12, 'Omega Phoenix', 'bloque_objet', ST_SetSRID(ST_MakePoint(2.3371, 48.8462), 4326), '{"url": "assets/phoenix_omega.png", "taille": [40, 40], "position": [20, 40]}', 21, true, 'Utilisez l''Agent Reyna pour devancer le feu de Phoenix et récupérer l''accès au Spike.', 3, 13);
 
 -- Réinitialisation du séquentiel d'ID
 SELECT setval('objets_id_seq', (SELECT MAX(id) FROM objets));
 
 -- Exemples de scores pour le Hall of Fame
-INSERT INTO scores (pseudo, score) VALUES ('TenZ', 2400), ('Asuna', 2150);
+INSERT INTO scores (pseudo, score) VALUES ('TenZ', 2400);

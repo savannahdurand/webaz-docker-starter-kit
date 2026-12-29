@@ -13,7 +13,7 @@
     <entry key="database">mydb</entry>
     <entry key="schema">public</entry>
     <entry key="user">postgres</entry>
-    <entry key="passwd">crypt2:iwuIXMRQ+vuEizCBGsNku6o6nL6X8z7LHP0kIet9Iio=</entry>
+    <entry key="passwd">crypt2:QThuapYh7FMDtqKIMBw0JQ9ulZmIMkhCHWUkEStRCaw=</entry>
     <entry key="namespace">http://Retake</entry>
     <entry key="Expose primary keys">false</entry>
     <entry key="max connections">10</entry>
@@ -39,6 +39,6 @@
   </connectionParameters>
   <__default>false</__default>
   <dateCreated>2026-12-26 21:48:22.451 UTC</dateCreated>
-  <dateModified>2026-12-29 16:58:51.611 UTC</dateModified>
+  <dateModified>2026-12-29 17:56:01.521 UTC</dateModified>
   <disableOnConnFailure>false</disableOnConnFailure>
 </dataStore>
