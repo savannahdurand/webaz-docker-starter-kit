@@ -30,7 +30,7 @@
         </form>
 
         <div class="menu-hof">
-          <h3>🏆 Hall of Fame (Top 10)</h3>
+          <h3>Hall of Fame (Top 10)</h3>
           <ol v-if="scores.length > 0">
             <li v-for="s in scores" :key="s.id">
               <span>{{ s.pseudo }}</span>
@@ -45,7 +45,7 @@
     <!-- ÉCRAN DE FIN DE PARTIE (VICTOIRE) -->
     <div v-if="partieTerminee" class="menu-overlay">
       <div class="menu-card">
-        <h1>🎯 Spike Désamorcé !</h1>
+        <h1>Spike Désamorcé !</h1>
         <p class="menu-subtitle">
           Bien joué <strong>{{ pseudoJoueur }}</strong> ! Mission accomplie en <strong>{{ tempsFinal }}s</strong>.
         </p>
@@ -54,7 +54,7 @@
         </div>
 
         <div class="menu-hof">
-          <h3>🏆 Classement mis à jour</h3>
+          <h3>Classement mis à jour</h3>
           <ol>
             <li v-for="s in scores" :key="s.id" :class="{ 'highlight-player': s.pseudo === pseudoJoueur }">
               <span>{{ s.pseudo }}</span>
@@ -100,7 +100,7 @@
       <div id="map"></div>
 
       <aside class="hall-of-fame">
-        <h3>🏆 Hall of Fame</h3>
+        <h3>Hall of Fame</h3>
         <ol v-if="scores.length > 0">
           <li v-for="s in scores" :key="s.id">
             <span>{{ s.pseudo }}</span>
@@ -136,7 +136,7 @@
     </footer>
     <!-- Bandeau d'énigme / objectif en cours sous l'inventaire -->
     <div v-if="partieCommencee && enigmeActuelle" class="enigme-bar">
-      <strong>🎯 Objectif / Énigme en cours :</strong>
+      <strong>Objectif / Énigme en cours :</strong>
       <span>{{ enigmeActuelle }}</span>
     </div>
   </div>

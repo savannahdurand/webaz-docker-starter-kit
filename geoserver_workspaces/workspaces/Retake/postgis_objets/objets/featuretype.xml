@@ -1,9 +1,9 @@
 <featureType>
-  <id>FeatureTypeInfoImpl--56c61051:1a2b4465ede:-7ff2</id>
+  <id>FeatureTypeInfoImpl--4bd30682:1a2c440f0f4:-7fef</id>
   <name>objets</name>
   <nativeName>objets</nativeName>
   <namespace>
-    <id>NamespaceInfoImpl--56c61051:1a2b4465ede:-7ff4</id>
+    <id>NamespaceInfoImpl--4bd30682:1a2c440f0f4:-7ff4</id>
   </namespace>
   <title>objets</title>
   <keywords>
@@ -46,10 +46,12 @@
     <entry key="cachingEnabled">false</entry>
   </metadata>
   <store class="dataStore">
-    <id>DataStoreInfoImpl--56c61051:1a2b4465ede:-7ff3</id>
+    <id>DataStoreInfoImpl--4bd30682:1a2c440f0f4:-7ff3</id>
   </store>
   <serviceConfiguration>false</serviceConfiguration>
   <simpleConversionEnabled>false</simpleConversionEnabled>
+  <internationalTitle/>
+  <internationalAbstract/>
   <maxFeatures>0</maxFeatures>
   <numDecimals>0</numDecimals>
   <padWithZeros>false</padWithZeros>
